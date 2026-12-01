@@ -146,5 +146,5 @@
       document.body.appendChild(script);
 
     </script>
-  </body>
+  <script>var m = /[?&]lang=(ko|en)(&|$)/i.exec(location.search); if (m ? m[1].toLowerCase() == "en" : !/^ko/i.test(navigator.language || "")) { document.documentElement.lang = "en"; document.title = "Lampyr: The Flower's Shining Knight"; var t = document.getElementById("unity-build-title"); if (t) t.textContent = document.title; }</script></body>
 </html>
