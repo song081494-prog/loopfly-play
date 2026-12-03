@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lampyr: The Flower's Shining Knight</title>
+<meta name="description" content="A one-finger action roguelite. Draw loops of light as a firefly, free the insects, and guard the flower until dawn.">
+<style>
+@font-face { font-family: "Jua"; src: url("fonts/jua-latin.ttf") format("truetype"); font-display: swap; }
+:root {
+  --sky-top: #0B1026; --sky-bottom: #141C3D; --arena: #2E4A63; --arena-edge: #1F3550;
+  --fly: #D8FF6A; --fly-core: #F4FFC4; --petal: #FFB3D1; --mote: #AAEBFF; --star: #CFD6FF;
+  --text: #E6EAFF; --muted: #A9B2D9; --panel: rgba(20, 28, 61, 0.72); --line: rgba(159, 191, 255, 0.22);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text); line-height: 1.6;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 17px;
+  background:
+    radial-gradient(1px 1px at 12% 18%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, var(--star) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 31%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 31% 44%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 58%, var(--star) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 7% 71%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 83%, var(--star) 50%, transparent 51%),
+    linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 60%, #1b2247);
+  background-attachment: fixed;
+}
+a { color: var(--fly); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: "Jua", "Segoe UI", system-ui, sans-serif; font-weight: 400; line-height: 1.2; margin: 0; }
+
+/* hero */
+.hero { text-align: center; padding: 72px 0 40px; }
+.logo { position: relative; display: inline-block; padding: 18px 46px; }
+.logo h1 { font-size: clamp(64px, 14vw, 132px); color: var(--fly-core); letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(216, 255, 106, 0.75), 0 0 46px rgba(216, 255, 106, 0.35); }
+.logo svg { position: absolute; inset: -6% -4%; width: 108%; height: 112%; overflow: visible; pointer-events: none; }
+.tagline { font-family: "Jua", sans-serif; font-size: clamp(20px, 3.4vw, 28px); color: var(--petal); margin-top: 6px; }
+.pitch { max-width: 640px; margin: 22px auto 0; font-size: 19px; color: var(--text); }
+.cta { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 14px 30px; border-radius: 999px; text-decoration: none; font-family: "Jua", sans-serif; font-size: 20px;
+  min-height: 48px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn.play { background: var(--fly); color: #152008; box-shadow: 0 0 24px rgba(216, 255, 106, 0.45); }
+.btn.ghost { border: 1.5px solid var(--line); color: var(--text); background: var(--panel); }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--mote); outline-offset: 3px; }
+.status { margin-top: 18px; color: var(--muted); font-size: 15px; }
+
+/* sections */
+section { padding: 44px 0; }
+h2 { font-size: clamp(28px, 4.6vw, 40px); color: var(--fly-core); margin-bottom: 18px; }
+.lead { font-size: 19px; max-width: 720px; }
+.shot { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); background: #0B1026; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0B1026; }
+.video iframe, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video .soon { position: absolute; left: 16px; bottom: 14px; padding: 6px 14px; border-radius: 999px; background: rgba(11, 16, 38, 0.8); color: var(--muted); font-size: 14px; }
+
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin: 34px 0; }
+.feature:nth-of-type(even) .ftext { order: 2; }
+.feature h3 { font-size: 26px; color: var(--petal); margin-bottom: 10px; }
+.feature p { margin: 0; color: var(--text); }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature:nth-of-type(even) .ftext { order: 0; } }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.fact b { display: block; font-family: "Jua", sans-serif; font-weight: 400; color: var(--mote); font-size: 15px; margin-bottom: 2px; }
+
+.road { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.road li { position: relative; padding: 4px 0 18px 26px; }
+.road li::before { content: ""; position: absolute; left: -7px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--fly); box-shadow: 0 0 12px rgba(216, 255, 106, 0.7); }
+.road b { font-family: "Jua", sans-serif; font-weight: 400; color: var(--fly-core); font-size: 19px; }
+.road span { display: block; color: var(--text); }
+
+.about { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; }
+footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="logo">
+    <svg viewBox="0 0 400 160" aria-hidden="true">
+      <ellipse cx="200" cy="80" rx="188" ry="62" fill="none" stroke="#E6FF8C" stroke-opacity="0.55" stroke-width="1.6" transform="rotate(-6 200 80)"/>
+      <circle cx="374" cy="42" r="5" fill="#F4FFC4"/>
+      <circle cx="374" cy="42" r="12" fill="#D8FF6A" fill-opacity="0.35"/>
+    </svg>
+    <h1>Lampyr</h1>
+  </div>
+  <div class="tagline">The Flower's Shining Knight</div>
+  <p class="pitch">Draw loops of light. Free the swarm. Guard the flower until dawn.<br>A one-finger action roguelite where your movement is the attack.</p>
+  <div class="cta">
+    <a class="btn play" id="play-link" href="https://song081494-prog.github.io/loopfly-play/contest/?lang=en&amp;review=1">Play in your browser</a>
+    <a class="btn ghost" href="#video">Watch gameplay</a>
+  </div>
+  <div class="status">In development · Free · Mobile first (Android, then iOS) · Planned launch: early 2028</div>
+</header>
+
+<main class="wrap">
+
+<section id="video">
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/0H767PW3N9A?rel=0" title="Lampyr gameplay video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section>
+  <h2>No attack button.</h2>
+  <p class="lead">You are a firefly trailing a ribbon of light. Draw a loop, and the insects inside are set free in a burst of light. Bigger loops catch more — but they take longer, and the flower is being eaten while you draw.</p>
+
+  <div class="feature">
+    <div class="ftext">
+      <h3>One loop, many at once</h3>
+      <p>Every catch rings a chime, and the more insects in the loop, the higher it rings. You hear a big catch before you see it.</p>
+    </div>
+    <img class="shot" src="img/swarm.jpg" alt="Three swarms close in on the flower from different sides while the firefly finishes a loop that catches ten." loading="lazy">
+  </div>
+
+  <div class="feature">
+    <div class="ftext">
+      <h3>Guard the flower, watch your back</h3>
+      <p>The swarm is after the flower, not you — so the real skill is choosing where to draw first. But hunters are after you. Get hit and your ribbon of light is cut.</p>
+    </div>
+    <img class="shot" src="img/hunter.jpg" alt="On Windy Hill, a Young Mantis turns on the firefly, and a red arc marks where it will strike, while more insects head for the flower." loading="lazy">
+  </div>
+
+  <div class="feature">
+    <div class="ftext">
+      <h3>Based on real species</h3>
+      <p>The creatures are based on real species, and their behavior in the game is drawn from life. Even the name comes from Lampyridae, the firefly family. Each boss has its own opening, and the Field Guide offers a small hint. Watch, and work it out.</p>
+    </div>
+    <img class="shot" src="img/boss.jpg" alt="A boss arrives: Mother Moth is coming, with a one-line field note about her wings." loading="lazy">
+  </div>
+
+  <div class="feature">
+    <div class="ftext">
+      <h3>A different run every time</h3>
+      <p>Level up mid-run and pick from cards that change how your light behaves. Win or lose, you bring honey home to grow your garden.</p>
+    </div>
+    <img class="shot" src="img/cards.jpg" alt="A level-up screen offering three cards: Pollen, Glow Mark and Ember." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>A gentle story</h2>
+  <p class="lead">A black vine that cannot bear light binds the hearts of the forest's creatures and sends them against the flowers. The firefly glows on its own, so the vine cannot bind its heart. The flower names it her knight. Nothing dies here: you wrap each insect in light and set it free.</p>
+  <div class="grid" style="margin-top:22px">
+    <img class="shot" src="img/map.jpg" alt="The stage map: Moonlit Garden, Log Forest, Windy Hill and Stone Wall Path." loading="lazy">
+    <img class="shot" src="img/garden.jpg" alt="The garden screen, where honey buys upgrades, flowers and cards." loading="lazy">
+    <img class="shot" src="img/story.jpg" alt="The tutorial at dusk: the flower says, The Black Vine out in the dark hates light." loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>Where it stands</h2>
+  <ul class="road">
+    <li><b>Now — December 2026</b><span>Four stages playable start to finish, 13 bosses, tutorial, cards, garden, field guide. English and Korean. Runs in the browser on phone and PC.</span></li>
+    <li><b>By February 2027</b><span>Stage 5, an endless mode, first Android build and device testing.</span></li>
+    <li><b>2027</b><span>Stages 6–10, final art and music, more languages, testing across phones, budget models included.</span></li>
+    <li><b>Early 2028</b><span>Launch on Google Play, then iOS.</span></li>
+  </ul>
+  <div class="facts" style="margin-top:26px">
+    <div class="fact"><b>Genre</b>Action roguelite, one-finger</div>
+    <div class="fact"><b>Platforms</b>Android first, then iOS</div>
+    <div class="fact"><b>Engine</b>Unity 6</div>
+    <div class="fact"><b>Languages</b>English, Korean</div>
+    <div class="fact"><b>Team</b>Stone Dol Studio: one developer, South Korea</div>
+    <div class="fact"><b>Price</b>Free to play.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Who makes it</h2>
+  <div class="about">
+    <!-- ABOUT: personal lines are shown only after the developer approves them -->
+    <p style="margin-top:0">Lampyr is made by one person in South Korea — a teacher of Go (baduk). When he started Go, what he enjoyed most was capturing many stones at once by surrounding them. Lampyr turns that moment into a whole game.</p>
+    <p style="margin-bottom:0">Contact: <a id="contact" href="mailto:stonedol0886@gmail.com" style="color:inherit">stonedol0886@gmail.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  © 2026 Stone Dol Studio. Built with Unity. Fonts: Jua (SIL Open Font License).
+</footer>
+
+</body>
+</html>
