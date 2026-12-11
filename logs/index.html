@@ -37,28 +37,32 @@ label.toggle span { display: block; color: var(--muted); font-size: 14px; margin
   <h1>2탄 통나무 숲 — 비교 판 고르기</h1>
   <p class="lead">눌러서 켜고, 지도에서 통나무 숲으로 들어가면 돼. 다른 판을 해 보려면 이 화면으로 돌아와서 다시 고르면 돼.</p>
 
-  <a class="pick main" data-href="../?logs=1&amp;shake=0&amp;wide=1&amp;kclog=1" href="../?logs=1&amp;shake=0&amp;wide=1&amp;kclog=1">
-    <b>1. 넓은 통나무 + 숨기 + 왕풍뎅이 <span class="tag">먼저 해 봐</span></b>
-    <span>말한 것을 다 넣은 판. 통나무가 다섯 개로 크고 길어졌고, 왕풍뎅이도 달라졌어</span>
+  <a class="pick main" data-href="../?logs=1&amp;shake=0&amp;wide=1&amp;kchard=1" href="../?logs=1&amp;shake=0&amp;wide=1&amp;kchard=1">
+    <b>1. 넓은 통나무 + 숨기 + 단단한 왕풍뎅이 <span class="tag">먼저 해 봐</span></b>
+    <span>이번에 새로 만든 판. 왕풍뎅이 등껍질이 단단해졌어</span>
+  </a>
+  <a class="pick" data-href="../?logs=1&amp;shake=0&amp;wide=1&amp;kclog=1" href="../?logs=1&amp;shake=0&amp;wide=1&amp;kclog=1">
+    <b>2. 넓은 통나무 + 숨기 + 왕풍뎅이(지난번)</b>
+    <span>지난번에 해 본 판. 왕풍뎅이가 통나무에 가끔만 부딪혀</span>
   </a>
   <a class="pick" data-href="../?logs=1&amp;shake=0&amp;wide=1" href="../?logs=1&amp;shake=0&amp;wide=1">
-    <b>2. 넓은 통나무 + 숨기</b>
-    <span>통나무만 넓힌 판. 왕풍뎅이는 지금 그대로</span>
+    <b>3. 넓은 통나무 + 숨기</b>
+    <span>통나무만 넓힌 판. 왕풍뎅이는 원래 그대로</span>
   </a>
   <a class="pick" data-href="../?logs=1&amp;shake=0" href="../?logs=1&amp;shake=0">
-    <b>3. 통나무 셋 + 숨기</b>
-    <span>지난번에 해 본 판</span>
+    <b>4. 통나무 셋 + 숨기</b>
+    <span>처음 해 본 통나무 판</span>
   </a>
   <a class="pick" href="../">
-    <b>4. 통나무 없음</b>
+    <b>5. 통나무 없음</b>
     <span>지금까지의 2탄 그대로</span>
   </a>
 
-  <label class="toggle"><input type="checkbox" id="shake"> 흔들림 켜기 <span>(유월풍뎅이가 통나무에 부딪히면 그 통나무 위의 풍뎅이가 뒤집힘 — 1~3번에 더해짐)</span></label>
+  <label class="toggle"><input type="checkbox" id="shake"> 흔들림 켜기 <span>(유월풍뎅이가 통나무에 부딪히면 그 통나무 위의 풍뎅이가 뒤집힘 — 1~4번에 더해짐)</span></label>
 
   <p class="note small"><a href="../?logs=1&amp;hide=0&amp;shake=0">통나무만(숨기 없음) — 앞서 만든 판</a></p>
   <p class="note">무당벌레는 이제 어느 판에서나 통나무 밑에 숨지 않고 위로 타고 넘어가. 숨는 건 풍뎅이뿐이야.</p>
-  <p class="note">고른 판은 저장되지 않아서, 게임을 그냥 다시 열면 통나무 없는 판(4번)으로 돌아가. 진행 기록(꿀·정원·지도)은 어느 판에서나 그대로 이어져.</p>
+  <p class="note">고른 판은 저장되지 않아서, 게임을 그냥 다시 열면 통나무 없는 판(5번)으로 돌아가. 진행 기록(꿀·정원·지도)은 어느 판에서나 그대로 이어져.</p>
 </div>
 <script>
 document.getElementById('shake').addEventListener('change', function () {
