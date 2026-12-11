@@ -37,43 +37,42 @@ label.toggle span { display: block; color: var(--muted); font-size: 14px; margin
   <h1>2탄 통나무 숲 — 비교 판 고르기</h1>
   <p class="lead">눌러서 켜고, 지도에서 통나무 숲으로 들어가면 돼. 다른 판을 해 보려면 이 화면으로 돌아와서 다시 고르면 돼.</p>
 
-  <a class="pick main" data-href="../?logs=1&amp;shake=0&amp;wide=1&amp;kchard=1" href="../?logs=1&amp;shake=0&amp;wide=1&amp;kchard=1">
-    <b>1. 넓은 통나무 + 숨기 + 단단한 왕풍뎅이 <span class="tag">먼저 해 봐</span></b>
-    <span>이번에 새로 만든 판. 왕풍뎅이 등껍질이 단단해졌어 (통나무에 닿으면 제대로 부딪히게 고친 판)</span>
+  <a class="pick main" data-href="../?shake=0" href="../?shake=0">
+    <b>1. 지금 기본 판 <span class="tag">이제 그냥 켜도 이 판</span></b>
+    <span>넓은 통나무 + 숨기 + 단단한 왕풍뎅이. 지난번에 "이렇게 하자"고 한 판이야</span>
   </a>
-  <a class="pick boss" data-href="../?logs=1&amp;shake=0&amp;wide=1&amp;kchard=1&amp;bossonly=1" href="../?logs=1&amp;shake=0&amp;wide=1&amp;kchard=1&amp;bossonly=1">
-    <b>1-보스. 1번 판 왕풍뎅이만 바로</b>
+  <a class="pick boss" data-href="../?shake=0&amp;bossonly=1" href="../?shake=0&amp;bossonly=1">
+    <b>1-보스. 왕풍뎅이만 바로</b>
     <span>지도에서 통나무 숲에 들어가면 왕풍뎅이 싸움부터 바로 시작해. 꿀·별·클리어는 안 쌓여</span>
   </a>
-  <a class="pick" data-href="../?logs=1&amp;shake=0&amp;wide=1&amp;kclog=1" href="../?logs=1&amp;shake=0&amp;wide=1&amp;kclog=1">
-    <b>2. 넓은 통나무 + 숨기 + 왕풍뎅이(지난번)</b>
-    <span>지난번에 해 본 판. 왕풍뎅이가 통나무에 가끔만 부딪혀</span>
+  <a class="pick" data-href="../?shake=0&amp;kchard=0&amp;kclog=1" href="../?shake=0&amp;kchard=0&amp;kclog=1">
+    <b>2. 넓은 통나무 + 숨기 + 왕풍뎅이(지지난번)</b>
+    <span>단단한 등껍질 앞의 판. 왕풍뎅이가 통나무에 가끔만 부딪혀</span>
   </a>
-  <a class="pick" data-href="../?logs=1&amp;shake=0&amp;wide=1" href="../?logs=1&amp;shake=0&amp;wide=1">
+  <a class="pick" data-href="../?shake=0&amp;kchard=0" href="../?shake=0&amp;kchard=0">
     <b>3. 넓은 통나무 + 숨기</b>
     <span>통나무만 넓힌 판. 왕풍뎅이는 원래 그대로</span>
   </a>
-  <a class="pick" data-href="../?logs=1&amp;shake=0" href="../?logs=1&amp;shake=0">
+  <a class="pick" data-href="../?shake=0&amp;wide=0&amp;kchard=0" href="../?shake=0&amp;wide=0&amp;kchard=0">
     <b>4. 통나무 셋 + 숨기</b>
     <span>처음 해 본 통나무 판</span>
   </a>
-  <a class="pick" href="../">
+  <a class="pick" href="../?logs=0&amp;wide=0&amp;kchard=0">
     <b>5. 통나무 없음</b>
-    <span>지금까지의 2탄 그대로</span>
+    <span>통나무가 생기기 전의 2탄</span>
   </a>
-
   <label class="toggle"><input type="checkbox" id="shake"> 흔들림 켜기 <span>(유월풍뎅이가 통나무에 부딪히면 그 통나무 위의 풍뎅이가 뒤집힘 — 1~4번에 더해짐)</span></label>
 
-  <p class="note small"><a href="../?logs=1&amp;hide=0&amp;shake=0">통나무만(숨기 없음) — 앞서 만든 판</a></p>
+  <p class="note small"><a href="../?wide=0&amp;kchard=0&amp;hide=0&amp;shake=0">통나무만(숨기 없음) — 앞서 만든 판</a></p>
   <p class="note">무당벌레는 이제 어느 판에서나 통나무 밑에 숨지 않고 위로 타고 넘어가. 숨는 건 풍뎅이뿐이야.</p>
-  <p class="note">고른 판은 저장되지 않아서, 게임을 그냥 다시 열면 통나무 없는 판(5번)으로 돌아가. 진행 기록(꿀·정원·지도)은 어느 판에서나 그대로 이어져.</p>
+  <p class="note">고른 판은 저장되지 않아서, 게임을 그냥 다시 열면 1번 판(지금 기본 판)으로 돌아가. 진행 기록(꿀·정원·지도)은 어느 판에서나 그대로 이어져.</p>
 </div>
 <script>
 document.getElementById('shake').addEventListener('change', function () {
   var on = this.checked;
   document.querySelectorAll('a.pick[data-href]').forEach(function (a) {
     var h = a.getAttribute('data-href');
-    a.setAttribute('href', on ? h.replace('&shake=0', '') : h);
+    a.setAttribute('href', on ? h.replace('shake=0', 'shake=1') : h);
   });
 });
 </script>
